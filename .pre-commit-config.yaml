@@ -1,0 +1,18 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml              # validate .gitlab-ci.yml and other yaml files
+      - id: check-merge-conflict    # catch unresolved <<< markers
+      - id: detect-private-key      # catch accidentally committed secrets
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.6
+    hooks:
+      - id: ruff          # lint + auto-fix (replaces flake8, isort, autoflake)
+        args: [--fix, --show-fixes, --output-format=grouped]
+        files: ^backend/
+      - id: ruff-format   # format (replaces black)
+        files: ^backend/
+
+default_stages: [pre-commit]

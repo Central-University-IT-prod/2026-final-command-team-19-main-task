@@ -1,0 +1,302 @@
+[
+  {
+    "iteration": 1,
+    "epsilon": 0.8,
+    "wins": 219,
+    "draws": 0,
+    "losses": 81,
+    "loss": 1.001999,
+    "buf": 2700,
+    "elapsed_s": 0.3
+  },
+  {
+    "iteration": 2,
+    "epsilon": 0.7741,
+    "wins": 216,
+    "draws": 0,
+    "losses": 84,
+    "loss": 0.989321,
+    "buf": 5400,
+    "elapsed_s": 0.6
+  },
+  {
+    "iteration": 3,
+    "epsilon": 0.7483,
+    "wins": 209,
+    "draws": 0,
+    "losses": 91,
+    "loss": 0.972707,
+    "buf": 8100,
+    "elapsed_s": 1.0
+  },
+  {
+    "iteration": 4,
+    "epsilon": 0.7224,
+    "wins": 211,
+    "draws": 0,
+    "losses": 89,
+    "loss": 0.943759,
+    "buf": 10800,
+    "elapsed_s": 1.5
+  },
+  {
+    "iteration": 5,
+    "epsilon": 0.6966,
+    "wins": 188,
+    "draws": 0,
+    "losses": 112,
+    "loss": 0.917117,
+    "buf": 13500,
+    "elapsed_s": 2.0
+  },
+  {
+    "iteration": 6,
+    "epsilon": 0.6707,
+    "wins": 202,
+    "draws": 0,
+    "losses": 98,
+    "loss": 0.898519,
+    "buf": 16200,
+    "elapsed_s": 2.7
+  },
+  {
+    "iteration": 7,
+    "epsilon": 0.6448,
+    "wins": 199,
+    "draws": 0,
+    "losses": 101,
+    "loss": 0.884161,
+    "buf": 18900,
+    "elapsed_s": 3.3
+  },
+  {
+    "iteration": 8,
+    "epsilon": 0.619,
+    "wins": 179,
+    "draws": 0,
+    "losses": 121,
+    "loss": 0.871441,
+    "buf": 21600,
+    "elapsed_s": 4.0
+  },
+  {
+    "iteration": 9,
+    "epsilon": 0.5931,
+    "wins": 178,
+    "draws": 0,
+    "losses": 122,
+    "loss": 0.864595,
+    "buf": 24300,
+    "elapsed_s": 4.8
+  },
+  {
+    "iteration": 10,
+    "epsilon": 0.5672,
+    "wins": 179,
+    "draws": 0,
+    "losses": 121,
+    "loss": 0.85873,
+    "buf": 27000,
+    "elapsed_s": 5.9
+  },
+  {
+    "iteration": 11,
+    "epsilon": 0.5414,
+    "wins": 176,
+    "draws": 0,
+    "losses": 124,
+    "loss": 0.853967,
+    "buf": 27000,
+    "elapsed_s": 6.8
+  },
+  {
+    "iteration": 12,
+    "epsilon": 0.5155,
+    "wins": 176,
+    "draws": 0,
+    "losses": 124,
+    "loss": 0.855466,
+    "buf": 27000,
+    "elapsed_s": 7.7
+  },
+  {
+    "iteration": 13,
+    "epsilon": 0.4897,
+    "wins": 187,
+    "draws": 0,
+    "losses": 113,
+    "loss": 0.857756,
+    "buf": 27000,
+    "elapsed_s": 8.6
+  },
+  {
+    "iteration": 14,
+    "epsilon": 0.4638,
+    "wins": 182,
+    "draws": 0,
+    "losses": 118,
+    "loss": 0.855641,
+    "buf": 27000,
+    "elapsed_s": 9.6
+  },
+  {
+    "iteration": 15,
+    "epsilon": 0.4379,
+    "wins": 194,
+    "draws": 0,
+    "losses": 106,
+    "loss": 0.852742,
+    "buf": 27000,
+    "elapsed_s": 10.5
+  },
+  {
+    "iteration": 16,
+    "epsilon": 0.4121,
+    "wins": 199,
+    "draws": 0,
+    "losses": 101,
+    "loss": 0.848456,
+    "buf": 27000,
+    "elapsed_s": 11.5
+  },
+  {
+    "iteration": 17,
+    "epsilon": 0.3862,
+    "wins": 202,
+    "draws": 0,
+    "losses": 98,
+    "loss": 0.848345,
+    "buf": 27000,
+    "elapsed_s": 12.5
+  },
+  {
+    "iteration": 18,
+    "epsilon": 0.3603,
+    "wins": 198,
+    "draws": 0,
+    "losses": 102,
+    "loss": 0.846173,
+    "buf": 27000,
+    "elapsed_s": 13.5
+  },
+  {
+    "iteration": 19,
+    "epsilon": 0.3345,
+    "wins": 194,
+    "draws": 0,
+    "losses": 106,
+    "loss": 0.841437,
+    "buf": 27000,
+    "elapsed_s": 14.6
+  },
+  {
+    "iteration": 20,
+    "epsilon": 0.3086,
+    "wins": 200,
+    "draws": 0,
+    "losses": 100,
+    "loss": 0.835153,
+    "buf": 27000,
+    "elapsed_s": 15.6
+  },
+  {
+    "iteration": 21,
+    "epsilon": 0.2828,
+    "wins": 205,
+    "draws": 0,
+    "losses": 95,
+    "loss": 0.826568,
+    "buf": 27000,
+    "elapsed_s": 16.7
+  },
+  {
+    "iteration": 22,
+    "epsilon": 0.2569,
+    "wins": 197,
+    "draws": 0,
+    "losses": 103,
+    "loss": 0.818531,
+    "buf": 27000,
+    "elapsed_s": 17.8
+  },
+  {
+    "iteration": 23,
+    "epsilon": 0.231,
+    "wins": 193,
+    "draws": 0,
+    "losses": 107,
+    "loss": 0.80765,
+    "buf": 27000,
+    "elapsed_s": 18.9
+  },
+  {
+    "iteration": 24,
+    "epsilon": 0.2052,
+    "wins": 206,
+    "draws": 0,
+    "losses": 94,
+    "loss": 0.799464,
+    "buf": 27000,
+    "elapsed_s": 20.1
+  },
+  {
+    "iteration": 25,
+    "epsilon": 0.1793,
+    "wins": 203,
+    "draws": 0,
+    "losses": 97,
+    "loss": 0.7913,
+    "buf": 27000,
+    "elapsed_s": 21.2
+  },
+  {
+    "iteration": 26,
+    "epsilon": 0.1534,
+    "wins": 188,
+    "draws": 0,
+    "losses": 112,
+    "loss": 0.791668,
+    "buf": 27000,
+    "elapsed_s": 22.4
+  },
+  {
+    "iteration": 27,
+    "epsilon": 0.1276,
+    "wins": 178,
+    "draws": 0,
+    "losses": 122,
+    "loss": 0.793018,
+    "buf": 27000,
+    "elapsed_s": 23.6
+  },
+  {
+    "iteration": 28,
+    "epsilon": 0.1017,
+    "wins": 171,
+    "draws": 0,
+    "losses": 129,
+    "loss": 0.796298,
+    "buf": 27000,
+    "elapsed_s": 24.9
+  },
+  {
+    "iteration": 29,
+    "epsilon": 0.0759,
+    "wins": 198,
+    "draws": 0,
+    "losses": 102,
+    "loss": 0.79317,
+    "buf": 27000,
+    "elapsed_s": 26.1
+  },
+  {
+    "iteration": 30,
+    "epsilon": 0.05,
+    "wins": 205,
+    "draws": 0,
+    "losses": 95,
+    "loss": 0.788527,
+    "buf": 27000,
+    "elapsed_s": 27.4
+  }
+]

@@ -1,0 +1,22 @@
+services:
+  backend:
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+
+  e2e-tests:
+    env_file:
+      - .env
+    build:
+      context: ./e2e
+    environment:
+      BASE_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: "no"

@@ -1,0 +1,24 @@
+# Training / dev scripts not needed at runtime
+bot/train.py
+bot/benchmark.py
+bot/report.py
+bot/training_log.json
+clustering/clusterize.py
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# Dev / editor
+.env
+.env.*
+!.env.example
+.vscode/
+.cursor/
+*.md
+
+# Git
+.git/
+.gitignore

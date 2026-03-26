@@ -1,0 +1,85 @@
+# CD: build images & deploy
+
+variables:
+  BACKEND_IMAGE: ${DOCKERHUB_USERNAME}/cardgame-backend
+  FRONTEND_IMAGE: ${DOCKERHUB_USERNAME}/cardgame-frontend
+  ML_IMAGE: ${DOCKERHUB_USERNAME}/cardgame-ml
+
+build-backend:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:v1.23.2-debug
+    entrypoint: [""]
+  before_script:
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"https://index.docker.io/v1/\":{\"auth\":\"$(echo -n ${DOCKERHUB_USERNAME}:${DOCKERHUB_TOKEN} | base64)\"}}}" > /kaniko/.docker/config.json
+  script:
+    - /kaniko/executor
+      --context ./backend
+      --dockerfile ./backend/Dockerfile
+      --destination ${BACKEND_IMAGE}:${CI_COMMIT_SHORT_SHA}
+      --destination ${BACKEND_IMAGE}:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+build-ml:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:v1.23.2-debug
+    entrypoint: [""]
+  before_script:
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"https://index.docker.io/v1/\":{\"auth\":\"$(echo -n ${DOCKERHUB_USERNAME}:${DOCKERHUB_TOKEN} | base64)\"}}}" > /kaniko/.docker/config.json
+  script:
+    - /kaniko/executor
+      --context ./ml
+      --dockerfile ./ml/Dockerfile
+      --destination ${ML_IMAGE}:${CI_COMMIT_SHORT_SHA}
+      --destination ${ML_IMAGE}:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+build-frontend:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:v1.23.2-debug
+    entrypoint: [""]
+  before_script:
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"https://index.docker.io/v1/\":{\"auth\":\"$(echo -n ${DOCKERHUB_USERNAME}:${DOCKERHUB_TOKEN} | base64)\"}}}" > /kaniko/.docker/config.json
+  script:
+    - /kaniko/executor
+      --context ./frontend
+      --dockerfile ./frontend/Dockerfile
+      --destination ${FRONTEND_IMAGE}:${CI_COMMIT_SHORT_SHA}
+      --destination ${FRONTEND_IMAGE}:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+  needs:
+    - build-backend
+    - build-frontend
+    - build-ml
+  before_script:
+    - apk add --no-cache openssh-client
+    - eval $(ssh-agent -s)
+    - echo "${SSH_PRIVATE_KEY}" | ssh-add -
+    - mkdir -p ~/.ssh
+    - ssh-keyscan -H ${DEPLOY_HOST} >> ~/.ssh/known_hosts 2>/dev/null
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - scp docker-compose.prod.yml ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/
+    - scp configs/nginx.prod.conf ${DEPLOY_USER}@${DEPLOY_HOST}:/tmp/cardgame.conf
+    - ssh ${DEPLOY_USER}@${DEPLOY_HOST} "sudo mv /tmp/cardgame.conf /etc/nginx/sites-available/cardgame && sudo ln -sf /etc/nginx/sites-available/cardgame /etc/nginx/sites-enabled/cardgame && sudo rm -f /etc/nginx/sites-enabled/default && sudo nginx -t && sudo systemctl reload nginx"
+    - echo "BACKEND_IMAGE=${BACKEND_IMAGE}:${CI_COMMIT_SHORT_SHA}" > .env.deploy
+    - echo "FRONTEND_IMAGE=${FRONTEND_IMAGE}:${CI_COMMIT_SHORT_SHA}" >> .env.deploy
+    - echo "ML_IMAGE=${ML_IMAGE}:${CI_COMMIT_SHORT_SHA}" >> .env.deploy
+    - echo "SECRET_KEY=${SECRET_KEY}" >> .env.deploy
+    - echo "${ENV_FILE}" >> .env.deploy
+    - scp .env.deploy ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/.env
+    - ssh ${DEPLOY_USER}@${DEPLOY_HOST} "cd ${DEPLOY_PATH} && sudo docker compose -f docker-compose.prod.yml pull && sudo docker compose -f docker-compose.prod.yml up -d --remove-orphans && sudo docker image prune -af"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -1,0 +1,36 @@
+trigger-e2e:
+  stage: test
+  trigger:
+    include: .gitlab/e2e.yml
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+
+test-backend:
+  stage: test
+  image: python:3.12-slim
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+  before_script:
+    - cd backend
+    - pip install --quiet -r requirements.txt -r requirements-test.txt
+  script:
+    - pytest -v
+
+lint-backend:
+  stage: test
+  image: python:3.12-slim
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+  allow_failure: true
+  before_script:
+    - cd backend
+    - pip install --quiet -r requirements-lint.txt
+  script:
+    - ruff check .
+    - ruff format --check .

@@ -1,0 +1,27 @@
+# Test artifacts
+tests/
+test.db
+pytest.ini
+.pytest_cache/
+.coverage
+htmlcov/
+requirements-test.txt
+requirements-lint.txt
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# Dev / editor
+.env
+.env.*
+!.env.example
+.vscode/
+.cursor/
+*.md
+
+# Git
+.git/
+.gitignore

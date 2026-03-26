@@ -1,0 +1,164 @@
+version: "3.9"
+
+x-valkey-node: &valkey-node
+  image: valkey/valkey:8-alpine
+  restart: unless-stopped
+  command: >-
+    valkey-server
+    --cluster-enabled yes
+    --cluster-config-file nodes.conf
+    --cluster-node-timeout 5000
+    --appendonly yes
+  healthcheck:
+    test: ["CMD", "valkey-cli", "ping"]
+    interval: 5s
+    timeout: 5s
+    retries: 10
+  mem_limit: 1g
+  logging:
+    driver: "json-file"
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    mem_limit: 2g
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  valkey-1:
+    <<: *valkey-node
+    volumes:
+      - valkey_data_1:/data
+
+  valkey-2:
+    <<: *valkey-node
+    volumes:
+      - valkey_data_2:/data
+
+  valkey-3:
+    <<: *valkey-node
+    volumes:
+      - valkey_data_3:/data
+
+  valkey-4:
+    <<: *valkey-node
+    volumes:
+      - valkey_data_4:/data
+
+  valkey-5:
+    <<: *valkey-node
+    volumes:
+      - valkey_data_5:/data
+
+  valkey-6:
+    <<: *valkey-node
+    volumes:
+      - valkey_data_6:/data
+
+  valkey-init:
+    image: valkey/valkey:8-alpine
+    restart: "no"
+    depends_on:
+      valkey-1: { condition: service_healthy }
+      valkey-2: { condition: service_healthy }
+      valkey-3: { condition: service_healthy }
+      valkey-4: { condition: service_healthy }
+      valkey-5: { condition: service_healthy }
+      valkey-6: { condition: service_healthy }
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        if valkey-cli -h valkey-1 cluster info 2>/dev/null | grep -q cluster_state:ok; then
+          echo 'Cluster already initialized'
+        else
+          valkey-cli --cluster create valkey-1:6379 valkey-2:6379 valkey-3:6379 valkey-4:6379 valkey-5:6379 valkey-6:6379 --cluster-replicas 1 --cluster-yes
+        fi
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  ml:
+    image: ${ML_IMAGE}
+    restart: unless-stopped
+    volumes:
+      - /var/local:/var/local
+    environment:
+      - BD_DIR=/var/local
+    ports:
+      - "8001:8001"
+    mem_limit: 1g
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    image: ${BACKEND_IMAGE}
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      valkey-init:
+        condition: service_completed_successfully
+      ml:
+        condition: service_started
+    mem_limit: 1g
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    image: ${FRONTEND_IMAGE}
+    env_file:
+      - .env
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    mem_limit: 2g
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  default:
+    name: app-net
+
+volumes:
+  postgres_data:
+  valkey_data_1:
+  valkey_data_2:
+  valkey_data_3:
+  valkey_data_4:
+  valkey_data_5:
+  valkey_data_6:

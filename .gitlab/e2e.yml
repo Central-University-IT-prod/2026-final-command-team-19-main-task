@@ -1,0 +1,25 @@
+stages:
+  - test
+
+test-e2e:
+  stage: test
+  image: docker:27
+  services:
+    - name: docker:27-dind
+      alias: docker
+      command: ["--tls=false"]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - echo "SECRET_KEY=${SECRET_KEY}" > .env
+    - echo "ADMIN_SECRET=${ADMIN_SECRET}" >> .env
+    - echo "ADMIN_USERNAME=${ADMIN_USERNAME}" >> .env
+    - echo "ADMIN_PASSWORD=${ADMIN_PASSWORD}" >> .env
+    - echo "POSTGRES_USER=${POSTGRES_USER:-postgres}" >> .env
+    - echo "POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}" >> .env
+    - echo "POSTGRES_DB=${POSTGRES_DB:-postgres}" >> .env
+    - echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin
+    - docker compose -f docker-compose.yml -f docker-compose.e2e.yml up e2e-tests
+  after_script:
+    - docker compose -f docker-compose.yml -f docker-compose.e2e.yml down -v || true

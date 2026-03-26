@@ -1,0 +1,26 @@
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+exclude = ["alembic/versions"]  # auto-generated migrations — skip
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors (flake8 E-codes)
+    "W",   # pycodestyle warnings (flake8 W-codes)
+    "F",   # pyflakes — unused imports, undefined names
+    "I",   # isort — import ordering
+    "B",   # flake8-bugbear — common bug patterns
+    "UP",  # pyupgrade — modern Python syntax
+    "N",   # pep8-naming — naming conventions
+    "S",   # flake8-bandit — security issues (auth, jwt, passlib)
+]
+ignore = [
+    "E501",  # line length handled by formatter
+    "B008",  # Depends() in function defaults — standard FastAPI pattern
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # allow assert in tests
+
+[tool.ruff.format]
+quote-style = "double"  # consistent with black
